@@ -44,6 +44,18 @@ class Program
 
     }
 
+    private static void ExibirCabecalho()
+    {
+        Console.WriteLine("===================================");
+        Console.WriteLine("         JOGO DO TERMO");
+        Console.WriteLine("===================================");
+        Console.WriteLine("Descubra a palavra secreta de 5 letras.");
+        Console.WriteLine("Cores do feedback:");
+        Console.WriteLine("- Vermelho escuro = letra inexistente");
+        Console.WriteLine("- Amarelo escuro = letra na posição errada");
+        Console.WriteLine("- Verde escuro = letra na posição correta");
+    }
+
     static string obterTentativaValida(string[] palavras)
     {
         while (true)
@@ -76,17 +88,36 @@ class Program
 
 
     }
-    
+
     static bool EhApenasLetras(string texto)
     {
-        foreach(char letra in texto)
+        foreach (char letra in texto)
         {
-            if(!char.IsLetter(letra))
+            if (!char.IsLetter(letra))
                 return false;
-            
+
         }
         return true;
     }
+    
+
+    static void EXibirFeedbackColorido(string tentativa, string palavraSecreta)
+    {
+        bool[] letrasDaPalavraJaUsadas = new bool[tamanhoPalavra];
+        Console.Write("\nResultado: ");
+
+        ConsoleColor[] cores = AvaliarTentativa(tentativa, palavraSecreta, letrasDaPalavraJaUsadas);
+
+        for(int i = 0; i < tentativa.Length; i++)
+        {
+            Console.ForegroundColor = cores[i];
+            Console.Write(tentativa[i]);
+            Console.ResetColor();
+            Console.Write(" ");
+        }
+
+    }
+    
 
     
 }

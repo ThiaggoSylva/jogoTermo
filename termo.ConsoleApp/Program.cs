@@ -99,7 +99,7 @@ class Program
         }
         return true;
     }
-    
+
 
     static void EXibirFeedbackColorido(string tentativa, string palavraSecreta)
     {
@@ -108,7 +108,7 @@ class Program
 
         ConsoleColor[] cores = AvaliarTentativa(tentativa, palavraSecreta, letrasDaPalavraJaUsadas);
 
-        for(int i = 0; i < tentativa.Length; i++)
+        for (int i = 0; i < tentativa.Length; i++)
         {
             Console.ForegroundColor = cores[i];
             Console.Write(tentativa[i]);
@@ -116,6 +116,48 @@ class Program
             Console.Write(" ");
         }
 
+        Console.WriteLine();
+
+    }
+    
+    static ConsoleColor[] AvaliarTentativa(string tentativa, string palavraSecreta, bool[] letrasDaPalavraJaUsadas)
+    {
+        ConsoleColor[] cores = new ConsoleColor[tamanhoPalavra];
+
+        for (int i = 0; i < tamanhoPalavra; i++)
+        {
+            if (tentativa[i] == palavraSecreta[i])
+            {
+                cores[i] = ConsoleColor.DarkGreen;
+                letrasDaPalavraJaUsadas[i] = true;
+            }
+
+        }
+        
+        for (int i = 0; i < tamanhoPalavra; i++)
+        {
+            if (cores[i] == ConsoleColor.DarkGreen)
+                continue;
+
+            bool letraEncontrada = false;
+
+            for (int x = 0; x < tamanhoPalavra; x++)
+            {
+                if (!letrasDaPalavraJaUsadas[x] && tentativa[i] == palavraSecreta[x])
+                {
+                    letraEncontrada = true;
+                    letrasDaPalavraJaUsadas[x] = true;
+                    break;
+                }
+            }
+
+            if (letraEncontrada)
+                cores[i] = ConsoleColor.DarkYellow;
+            else
+                cores[i] = ConsoleColor.DarkRed;
+        }
+
+        return cores;
     }
     
 
